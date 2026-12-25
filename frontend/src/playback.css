@@ -1,0 +1,4 @@
+.historical-player { width: 100%; max-height: 320px; border-radius: 10px; background: #080c14; }
+.historical-waveform { position: relative; height: 120px; display:flex; align-items:center; gap:2px; border:1px solid var(--border); border-radius:10px; padding:8px; }
+.historical-waveform i { flex:1; min-width:1px; border-radius:2px; background:linear-gradient(180deg,var(--cyan),var(--primary)); }
+.playback-marker { position:absolute; top:0; bottom:0; width:2px; background:#ef4444; pointer-events:none; }
