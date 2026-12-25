@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "DeepGuardAI",
+  "description": "Consent-based local synthetic media monitoring.",
+  "version": "0.4.0",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "DeepGuardAI",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage", "tabCapture", "offscreen", "notifications"],
+  "host_permissions": ["http://127.0.0.1:8080/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "popup/settings.html"
+}

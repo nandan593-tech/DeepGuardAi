@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>DeepGuardAI Sentinel Pro</title>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="presentation">
+            <path d="M16 3 5 7.5v7.7C5 22.1 9.7 28.4 16 30c6.3-1.6 11-7.9 11-14.8V7.5L16 3Z"/>
+            <path d="M10 16h2.5l1.5-4.5 2 9 2-7 1.5 2.5H22"/>
+          </svg>
+        </span>
+        <div><strong>DeepGuardAI</strong><small>Sentinel Pro · Authorized monitoring</small></div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button id="openSettings" class="icon" type="button" aria-label="Open settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+        </button>
+      </div>
+    </header>
+    <section class="connection" aria-live="polite">
+      <span class="connection-indicator" id="connectionDot"></span>
+      <div><strong id="connectionText">Checking backend</strong><small id="modelText">Model status pending</small></div>
+      <span class="connection-label">LOCAL</span>
+    </section>
+    <label class="consent">
+      <input id="consent" type="checkbox"/>
+      <span><strong>Participant consent</strong><small>I have explicit consent to analyze this audio source.</small></span>
+    </label>
+    <label class="source">Authorized audio source
+      <select id="source"><option value="microphone">Microphone</option><option value="tab">Active browser tab</option></select>
+    </label>
+    <section class="signal" id="wave" aria-label="Signal preview">
+      <span class="signal-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M2 12h4l3-7 5 14 4-11 3 6h9"/></svg></span>
+      <strong>Signal preview</strong>
+      <small>Start monitoring to view analysis updates.</small>
+    </section>
+    <section class="result" aria-live="polite">
+      <div><span>Latest assessment</span><strong id="assessment">Not monitoring</strong></div>
+      <div class="latency"><span>Inference</span><strong id="latency">— ms</strong></div>
+    </section>
+    <div class="actions"><button id="start" class="primary" type="button" disabled>Start monitoring</button><button id="stop" type="button" disabled>Stop</button></div>
+    <button id="openDashboard" class="dashboard" type="button">Open dashboard</button>
+    <p class="privacy">Audio is processed by your configured local backend. Raw recordings are not retained by default.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
