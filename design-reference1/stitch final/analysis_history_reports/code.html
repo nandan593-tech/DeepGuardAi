@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis History &amp; Reports — DeepGuardAI Sentinel Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'risk-low': '#22C55E',
+        'on-risk-low': '#052E16',
+        'risk-suspicious': '#F59E0B',
+        'on-risk-suspicious': '#451A03',
+        'risk-high': '#F97316',
+        'on-risk-high': '#431407',
+        'risk-critical': '#EF4444',
+        'on-risk-critical': '#1C1C1C',
+        'primary-action': '#2563EB',
+        'on-primary-action': '#FFFFFF',
+        'light-background': '#F6F8FC',
+        'light-on-background': '#0F172A',
+        'light-sidebar': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-elevated': '#F8FAFC',
+        'light-on-surface-muted': '#475569',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0E7490',
+        'light-on-secondary': '#ECECEC',
+        'light-secondary-container': '#ECFEFF',
+        'light-on-secondary-container': '#164E63',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+        'light-risk-low-bg': '#DCFCE7',
+        'light-risk-low-text': '#166534',
+        'light-risk-suspicious-bg': '#FEF3C7',
+        'light-risk-suspicious-text': '#92400E',
+        'light-risk-high-bg': '#FFEDD5',
+        'light-risk-high-text': '#9A3412',
+        'light-risk-critical-bg': '#FEE2E2',
+        'light-risk-critical-text': '#991B1B',
+        'dark-background': '#080C14',
+        'dark-on-background': '#F8FAFC',
+        'dark-sidebar': '#0D1420',
+        'dark-surface': '#111B2B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-elevated': '#172337',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#05070E',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#22D3EE',
+        'dark-on-secondary': '#082F49',
+        'dark-secondary-container': '#083344',
+        'dark-on-secondary-container': '#CFFAFE',
+        'dark-outline': '#1E293B',
+        'dark-outline-variant': '#334155',
+        'dark-risk-low-bg': '#052E16',
+        'dark-risk-low-text': '#4ADE80',
+        'dark-risk-suspicious-bg': '#451A03',
+        'dark-risk-suspicious-text': '#FBBF24',
+        'dark-risk-high-bg': '#431407',
+        'dark-risk-high-text': '#FB923C',
+        'dark-risk-critical-bg': '#450A0A',
+        'dark-risk-critical-text': '#F87171',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'gauge-sweep': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'gauge-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'gauge-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" aria-label="Primary navigation" class="hidden lg:flex flex-col w-60 shrink-0 min-h-[1024px] bg-light-sidebar dark:bg-dark-sidebar border-r border-light-outline dark:border-dark-outline" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-md flex items-center justify-between border-b border-light-outline dark:border-dark-outline">
+        <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M10 16H12.5L14 11.5L16 20.5L18 13.5L19.5 16H22" class="stroke-light-secondary dark:stroke-dark-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="7.5" r="1.25" class="fill-light-secondary dark:fill-dark-secondary"></circle>
+          </svg>
+          <div class="sidebar-label">
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface block">DeepGuardAI</span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary block">Sentinel Pro</span>
+          </div>
+        </a>
+        <button id="collapse-btn" type="button" aria-label="Collapse sidebar" class="p-1.5 rounded hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 p-gutter-sm flex flex-col gap-1 overflow-y-auto">
+        <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span><span class="sidebar-label">Overview</span></a>
+        <a href="../live-monitoring/LiveMonitoring.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span><span class="sidebar-label">Live Monitoring</span></span><span class="w-2 h-2 rounded-full bg-risk-low sidebar-label"></span></a>
+        <a href="../audio-analysis/AudioAnalysis.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span><span class="sidebar-label">Audio Analysis</span></a>
+        <a href="../video-analysis/VideoAnalysis.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span><span class="sidebar-label">Video Analysis</span></span><span class="sidebar-label px-1.5 py-0.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated font-label text-label-sm">Beta</span></a>
+        <div class="my-gutter-xs border-t border-light-outline dark:border-dark-outline"></div>
+        <a href="#speaker-planned" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span><span class="sidebar-label">Speaker Verification</span></span><span class="sidebar-label px-1.5 py-0.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm">Planned</span></a>
+        <a href="#lipsync-planned" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">face_retouching_natural</span><span class="sidebar-label">Lip-Sync Analysis</span></span><span class="sidebar-label px-1.5 py-0.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm">Planned</span></a>
+        <a href="#multimodal" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span><span class="sidebar-label">Multimodal Analysis</span></a>
+        <a href="../threat-center/ThreatCenter.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">gpp_maybe</span><span class="sidebar-label">Threat Center</span></span><span class="sidebar-label px-1.5 rounded-full bg-light-risk-high-bg dark:bg-dark-risk-high-bg text-light-risk-high-text dark:text-dark-risk-high-text font-mono text-mono-sm">2</span></a>
+        <a href="../analysis-history/AnalysisHistory.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span><span class="sidebar-label">Analysis History</span></a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span><span class="sidebar-label">Reports</span></a>
+        <a href="../model-status/AIModelStatus.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">memory</span><span class="sidebar-label">AI Model Status</span></a>
+        <a href="../../html/ChromeExtensionPopup.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span><span class="sidebar-label">Chrome Extension</span></a>
+        <a href="#privacy" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span><span class="sidebar-label">Privacy &amp; Consent</span></a>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span class="sidebar-label">Settings</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface truncate">Analysis History &amp; Reports</h1>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Privacy Notice -->
+        <div class="p-gutter-md rounded-lg shadow-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">lock</span>
+          <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Only risk scores, model identifiers, and timestamps are retained. Raw audio and video media are discarded immediately after inference.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <section aria-label="History filters" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-md flex flex-wrap items-center gap-gutter-sm">
+          <input type="search" aria-label="Search records" placeholder="Search source or filename..." class="flex-1 min-w-[200px] rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline px-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+          <select aria-label="Filter by modality" class="rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline px-gutter-sm py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <option>All Modalities</option>
+            <option>Audio Upload</option>
+            <option>Video Upload</option>
+            <option>Live Tab Stream</option>
+          </select>
+          <select aria-label="Filter by risk tier" class="rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline px-gutter-sm py-1.5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <option>All Risk Tiers</option>
+            <option>High (61–80)</option>
+            <option>Suspicious (31–60)</option>
+            <option>Low (0–30)</option>
+          </select>
+        </section>
+
+        <!-- History Table + Report Preview -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <article class="xl:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Date / Time</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Source</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Model</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Risk</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline dark:divide-dark-outline">
+                  <tr class="bg-light-primary-container/30 dark:bg-dark-primary-container/20">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">14:18:05</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">synthetic_tts.wav</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AASIST</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-high-bg dark:bg-dark-risk-high-bg text-light-risk-high-text dark:text-dark-risk-high-text font-mono text-mono-sm tabular-nums">74 · High</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm"><button type="button" class="text-light-risk-critical-text dark:text-dark-risk-critical-text hover:underline">Delete</button></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">14:24:12</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Chrome Tab · Vendor</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AASIST + YuNet</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-suspicious-bg dark:bg-dark-risk-suspicious-bg text-light-risk-suspicious-text dark:text-dark-risk-suspicious-text font-mono text-mono-sm tabular-nums">46 · Suspicious</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm"><button type="button" class="text-light-risk-critical-text dark:text-dark-risk-critical-text hover:underline">Delete</button></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">13:52:41</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">genuine_speech.wav</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AASIST</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-mono text-mono-sm tabular-nums">14 · Low</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm"><button type="button" class="text-light-risk-critical-text dark:text-dark-risk-critical-text hover:underline">Delete</button></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">13:10:19</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">genuine_faces.mp4</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">YuNet + MesoNet</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-mono text-mono-sm tabular-nums">18 · Low</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm"><button type="button" class="text-light-risk-critical-text dark:text-dark-risk-critical-text hover:underline">Delete</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Report Preview Panel -->
+          <article id="reports" class="xl:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-light-outline dark:border-dark-outline pb-gutter-sm">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted block">FORENSIC REPORT PREVIEW</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">synthetic_tts.wav</h2>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-high-bg dark:bg-dark-risk-high-bg text-light-risk-high-text dark:text-dark-risk-high-text font-mono text-mono-sm tabular-nums">74 · High Risk</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Detection Summary</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                AASIST + deepguard-head scored 74% synthetic speech probability across 16 kHz mono audio (112 ms inference, Silero-VAD 89% speech share).
+              </p>
+            </div>
+
+            <div class="p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline">
+              <h3 class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface mb-1">Model Limitations</h3>
+              <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                Acoustic artifacts may be influenced by heavy lossy codecs. Speaker identity and lip-sync modules are not active in this report.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline dark:border-dark-outline flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="px-gutter-md py-gutter-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90">Export PDF</button>
+              <button type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">JSON</button>
+              <button type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">CSV</button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('collapse-btn')?.addEventListener('click', () => {
+      sidebar.classList.toggle('w-60'); sidebar.classList.toggle('w-16');
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden'));
+    });
+  </script>
+
+
+</body></html>

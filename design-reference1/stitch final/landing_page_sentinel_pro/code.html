@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepGuardAI — Sentinel Pro | Verify Before You Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'risk-low': '#22C55E',
+        'on-risk-low': '#052E16',
+        'risk-suspicious': '#F59E0B',
+        'on-risk-suspicious': '#451A03',
+        'risk-high': '#F97316',
+        'on-risk-high': '#431407',
+        'risk-critical': '#EF4444',
+        'on-risk-critical': '#1C1C1C',
+        'primary-action': '#2563EB',
+        'on-primary-action': '#FFFFFF',
+        'light-background': '#F6F8FC',
+        'light-on-background': '#0F172A',
+        'light-sidebar': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-elevated': '#F8FAFC',
+        'light-on-surface-muted': '#475569',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0E7490',
+        'light-on-secondary': '#ECECEC',
+        'light-secondary-container': '#ECFEFF',
+        'light-on-secondary-container': '#164E63',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+        'light-risk-low-bg': '#DCFCE7',
+        'light-risk-low-text': '#166534',
+        'light-risk-suspicious-bg': '#FEF3C7',
+        'light-risk-suspicious-text': '#92400E',
+        'light-risk-high-bg': '#FFEDD5',
+        'light-risk-high-text': '#9A3412',
+        'light-risk-critical-bg': '#FEE2E2',
+        'light-risk-critical-text': '#991B1B',
+        'dark-background': '#080C14',
+        'dark-on-background': '#F8FAFC',
+        'dark-sidebar': '#0D1420',
+        'dark-surface': '#111B2B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-elevated': '#172337',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#05070E',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#22D3EE',
+        'dark-on-secondary': '#082F49',
+        'dark-secondary-container': '#083344',
+        'dark-on-secondary-container': '#CFFAFE',
+        'dark-outline': '#1E293B',
+        'dark-outline-variant': '#334155',
+        'dark-risk-low-bg': '#052E16',
+        'dark-risk-low-text': '#4ADE80',
+        'dark-risk-suspicious-bg': '#451A03',
+        'dark-risk-suspicious-text': '#FBBF24',
+        'dark-risk-high-bg': '#431407',
+        'dark-risk-high-text': '#FB923C',
+        'dark-risk-critical-bg': '#450A0A',
+        'dark-risk-critical-text': '#F87171',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'gauge-sweep': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'gauge-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'gauge-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-20 h-16 bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-[1280px] h-full mx-auto px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <a href="LandingPage.html" class="flex items-center gap-gutter-sm">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+          <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M10 16H12.5L14 11.5L16 20.5L18 13.5L19.5 16H22" class="stroke-light-secondary dark:stroke-dark-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="16" cy="7.5" r="1.25" class="fill-light-secondary dark:fill-dark-secondary"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">DeepGuardAI</span>
+        <span class="hidden sm:inline-flex px-2 py-0.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Sentinel Pro</span>
+      </a>
+
+      <nav aria-label="Landing navigation" class="hidden md:flex items-center gap-gutter-lg font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <a href="#workflow" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Detection Workflow</a>
+        <a href="#capabilities" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Capabilities</a>
+        <a href="#privacy" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Local Privacy</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+        </button>
+        <a href="../overview-dashboard/OverviewDashboard.html" class="px-gutter-md py-2 rounded bg-primary-action text-on-primary-action font-label text-label-md shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+          Launch Dashboard
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-gutter-lg py-section flex flex-col gap-section">
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-1 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-risk-low" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Local ONNX Runtime · Consent-First Capture</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">
+          Verify Before You Trust.
+        </h1>
+
+        <p class="font-headline text-headline-md text-light-primary dark:text-dark-primary">
+          Trust What You See. Verify What You Hear.
+        </p>
+
+        <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-xl">
+          DeepGuardAI — Sentinel Pro helps security teams and professionals detect AI-cloned voices, synthetic speech, and manipulated video in real time. Built for local execution with explicit user consent and zero raw media retention.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-action text-on-primary-action font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span>
+            <span>Launch Dashboard</span>
+          </a>
+          <a href="../live-monitoring/LiveMonitoring.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg shadow-sm hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">sensors</span>
+            <span>Live Monitoring</span>
+          </a>
+          <a href="../../html/ChromeExtensionPopup.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span>
+            <span>Chrome Extension</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Product Preview & Minimalist Shield Visualization -->
+      <div class="lg:col-span-6">
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline dark:border-dark-outline pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+                <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M10 16H12.5L14 11.5L16 20.5L18 13.5L19.5 16H22" class="stroke-light-secondary dark:stroke-dark-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Live Session Preview</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-label text-label-sm">Consent Verified</span>
+          </div>
+
+          <!-- Compact Waveform + Risk Preview -->
+          <div class="p-gutter-md rounded-md bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Authorized Tab · Audio Stream (16 kHz)</span>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">138 ms latency</span>
+            </div>
+            <svg viewBox="0 0 420 56" class="w-full h-14" aria-label="Waveform preview">
+              <line x1="0" y1="28" x2="420" y2="28" stroke="#CBD5E1" stroke-width="1"></line>
+              <path d="M0,28 L16,22 L28,36 L40,14 L52,42 L64,18 L76,34 L88,24 L100,32 L112,12 L124,44 L136,16 L148,38 L160,20 L172,34 L184,18 L196,40 L208,22 L220,30 L232,14 L244,42 L256,20 L268,36 L280,22 L292,32 L304,16 L316,38 L328,22 L340,34 L352,24 L364,30 L376,18 L388,36 L400,26 L420,28" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-md bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted block">Risk Score</span>
+              <span class="font-mono text-headline-md text-light-risk-low-text dark:text-dark-risk-low-text tabular-nums">18 / 100</span>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted block">Voice Model</span>
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">Human (0.81)</span>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted block">Face Gate</span>
+              <span class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">YuNet Pass</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Detection Workflow -->
+    <section id="workflow" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Real-Time Architecture</span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Three-stage local verification workflow</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-md flex items-center justify-center">01</span>
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Authorized Capture</h3>
+          <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Explicit user consent gates every session. Stream audio from an authorized Chrome tab, microphone, or upload media files directly.
+          </p>
+        </article>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-md flex items-center justify-center">02</span>
+            <span class="material-symbols-outlined text-[22px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">memory</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Local ONNX Inference</h3>
+          <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Silero-VAD gates speech activity before AASIST inspects spectral &amp; temporal vocoder artifacts. YuNet aligns faces for frame checks.
+          </p>
+        </article>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-md flex items-center justify-center">03</span>
+            <span class="material-symbols-outlined text-[22px] text-risk-low" aria-hidden="true">shield</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Explainable Risk &amp; Action</h3>
+          <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Receive a calibrated 0–100 risk score separate from model confidence, plain-language evidence cues, and out-of-band verification prompts.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Capabilities & Privacy -->
+    <section id="capabilities" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+      <article class="lg:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary" aria-hidden="true">graphic_eq</span>
+        <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Voice Clone Detection</h3>
+        <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Powered by AASIST + deepguard-head with Silero-VAD gating. Detects synthetic speech patterns across 2-second sliding windows.
+        </p>
+        <span class="mt-auto pt-gutter-sm font-mono text-mono-sm text-light-risk-low-text dark:text-dark-risk-low-text">Operational · ONNX Runtime</span>
+      </article>
+
+      <article class="lg:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="material-symbols-outlined text-[24px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">videocam</span>
+        <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Video &amp; Face Inspection</h3>
+        <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          YuNet face detection with adaptive frame sampling and MesoNet scoring. Experimental video weights are clearly labeled in-app.
+        </p>
+        <span class="mt-auto pt-gutter-sm font-mono text-mono-sm text-light-risk-suspicious-text dark:text-dark-risk-suspicious-text">Beta · Experimental DF</span>
+      </article>
+
+      <article id="privacy" class="lg:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="material-symbols-outlined text-[24px] text-risk-low" aria-hidden="true">lock</span>
+        <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Privacy-First Architecture</h3>
+        <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          Audio and video frames are scored in memory on your local FastAPI backend. Only summary scores and metadata are logged.
+        </p>
+        <span class="mt-auto pt-gutter-sm font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Zero raw media retention</span>
+      </article>
+    </section>
+  </main>
+
+  <!-- Clean Professional Footer -->
+  <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+      <span>DeepGuardAI — Sentinel Pro · Real-Time Deepfake Detection &amp; Digital Impersonation Defense</span>
+      <div class="flex items-center gap-gutter-md">
+        <a href="../overview-dashboard/OverviewDashboard.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Dashboard</a>
+        <a href="../live-monitoring/LiveMonitoring.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Live Monitor</a>
+        <a href="../../html/ChromeExtensionPopup.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Extension</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+
+
+</body></html>

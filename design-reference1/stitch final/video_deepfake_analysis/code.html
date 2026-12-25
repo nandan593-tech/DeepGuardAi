@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Deepfake Analysis — DeepGuardAI Sentinel Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'risk-low': '#22C55E',
+        'on-risk-low': '#052E16',
+        'risk-suspicious': '#F59E0B',
+        'on-risk-suspicious': '#451A03',
+        'risk-high': '#F97316',
+        'on-risk-high': '#431407',
+        'risk-critical': '#EF4444',
+        'on-risk-critical': '#1C1C1C',
+        'primary-action': '#2563EB',
+        'on-primary-action': '#FFFFFF',
+        'light-background': '#F6F8FC',
+        'light-on-background': '#0F172A',
+        'light-sidebar': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-elevated': '#F8FAFC',
+        'light-on-surface-muted': '#475569',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0E7490',
+        'light-on-secondary': '#ECECEC',
+        'light-secondary-container': '#ECFEFF',
+        'light-on-secondary-container': '#164E63',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+        'light-risk-low-bg': '#DCFCE7',
+        'light-risk-low-text': '#166534',
+        'light-risk-suspicious-bg': '#FEF3C7',
+        'light-risk-suspicious-text': '#92400E',
+        'light-risk-high-bg': '#FFEDD5',
+        'light-risk-high-text': '#9A3412',
+        'light-risk-critical-bg': '#FEE2E2',
+        'light-risk-critical-text': '#991B1B',
+        'dark-background': '#080C14',
+        'dark-on-background': '#F8FAFC',
+        'dark-sidebar': '#0D1420',
+        'dark-surface': '#111B2B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-elevated': '#172337',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#05070E',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#22D3EE',
+        'dark-on-secondary': '#082F49',
+        'dark-secondary-container': '#083344',
+        'dark-on-secondary-container': '#CFFAFE',
+        'dark-outline': '#1E293B',
+        'dark-outline-variant': '#334155',
+        'dark-risk-low-bg': '#052E16',
+        'dark-risk-low-text': '#4ADE80',
+        'dark-risk-suspicious-bg': '#451A03',
+        'dark-risk-suspicious-text': '#FBBF24',
+        'dark-risk-high-bg': '#431407',
+        'dark-risk-high-text': '#FB923C',
+        'dark-risk-critical-bg': '#450A0A',
+        'dark-risk-critical-text': '#F87171',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'gauge-sweep': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'gauge-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'gauge-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar (Shell Parity) -->
+    <aside id="sidebar" aria-label="Primary navigation" class="hidden lg:flex flex-col w-60 shrink-0 min-h-[1024px] bg-light-sidebar dark:bg-dark-sidebar border-r border-light-outline dark:border-dark-outline" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-md flex items-center justify-between border-b border-light-outline dark:border-dark-outline">
+        <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M10 16H12.5L14 11.5L16 20.5L18 13.5L19.5 16H22" class="stroke-light-secondary dark:stroke-dark-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="7.5" r="1.25" class="fill-light-secondary dark:fill-dark-secondary"></circle>
+          </svg>
+          <div class="sidebar-label">
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface block">DeepGuardAI</span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary block">Sentinel Pro</span>
+          </div>
+        </a>
+        <button id="collapse-btn" type="button" aria-label="Collapse sidebar" class="p-1.5 rounded hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 p-gutter-sm flex flex-col gap-1 overflow-y-auto">
+        <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span>
+          <span class="sidebar-label">Overview</span>
+        </a>
+        <a href="../live-monitoring/LiveMonitoring.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span><span class="sidebar-label">Live Monitoring</span></span>
+          <span class="w-2 h-2 rounded-full bg-risk-low sidebar-label"></span>
+        </a>
+        <a href="../audio-analysis/AudioAnalysis.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+          <span class="sidebar-label">Audio Analysis</span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span><span class="sidebar-label">Video Analysis</span></span>
+          <span class="sidebar-label px-1.5 py-0.5 rounded bg-light-surface dark:bg-dark-surface font-label text-label-sm">Beta</span>
+        </a>
+        <div class="my-gutter-xs border-t border-light-outline dark:border-dark-outline"></div>
+        <a href="#speaker-planned" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span><span class="sidebar-label">Speaker Verification</span></span><span class="sidebar-label px-1.5 py-0.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm">Planned</span></a>
+        <a href="#lipsync-planned" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">face_retouching_natural</span><span class="sidebar-label">Lip-Sync Analysis</span></span><span class="sidebar-label px-1.5 py-0.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm">Planned</span></a>
+        <a href="#multimodal" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span><span class="sidebar-label">Multimodal Analysis</span></a>
+        <a href="#threats" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">gpp_maybe</span><span class="sidebar-label">Threat Center</span></span><span class="sidebar-label px-1.5 rounded-full bg-light-risk-high-bg dark:bg-dark-risk-high-bg text-light-risk-high-text dark:text-dark-risk-high-text font-mono text-mono-sm">2</span></a>
+        <a href="#history" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span><span class="sidebar-label">Analysis History</span></a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span><span class="sidebar-label">Reports</span></a>
+        <a href="#models" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">memory</span><span class="sidebar-label">AI Model Status</span></a>
+        <a href="#extension" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span><span class="sidebar-label">Chrome Extension</span></a>
+        <a href="#privacy" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span><span class="sidebar-label">Privacy &amp; Consent</span></a>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span class="sidebar-label">Settings</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Video Deepfake Analysis</h1>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-risk-suspicious-bg dark:bg-dark-risk-suspicious-bg text-light-risk-suspicious-text dark:text-dark-risk-suspicious-text font-label text-label-sm">
+            YuNet Loaded · MesoNet Experimental
+          </span>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- 3-Stage Guided Workflow -->
+        <nav aria-label="Analysis workflow stages" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-sm flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-mono text-mono-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">Select authorized media</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">genuine_faces.mp4 loaded</span>
+            </div>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-sm flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-mono text-mono-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">Analyze</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">YuNet + MesoNet (210 ms)</span>
+            </div>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-primary/30 dark:border-dark-primary/30 shadow-sm flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-primary-action text-on-primary-action font-mono text-mono-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <span class="font-label text-label-md text-light-on-primary-container dark:text-dark-on-primary-container block">Review evidence &amp; results</span>
+              <span class="font-body text-body-sm text-light-on-primary-container/80 dark:text-dark-on-primary-container/80">18 · Low Risk</span>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Honest Experimental Notice -->
+        <div class="p-gutter-md rounded-lg shadow-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-risk-suspicious shrink-0" aria-hidden="true">science</span>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              Face detection uses <strong class="text-light-on-surface dark:text-dark-on-surface">YuNet</strong>. Manipulation scoring uses experimental 2018 <strong class="text-light-on-surface dark:text-dark-on-surface">MesoInception-DF / Meso4-DF</strong> weights; EfficientNet-B0 is planned and not yet loaded.
+            </p>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-sm rounded bg-primary-action text-on-primary-action font-label text-label-md shrink-0">Upload video</button>
+        </div>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+          <!-- Left: Video Player & Frame Scrubber -->
+          <article class="xl:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">genuine_faces.mp4</h2>
+                <p class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">1280×720 · 18 sampled frames · Processed in 210 ms</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Frame 08 / 18</span>
+            </header>
+
+            <div class="relative h-64 rounded bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline flex items-center justify-center">
+              <svg viewBox="0 0 360 180" class="w-full h-full" aria-label="Video frame with YuNet face detection overlay">
+                <circle cx="180" cy="76" r="30" class="fill-light-surface-elevated dark:fill-dark-surface-elevated stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></circle>
+                <path d="M130,165 C130,126 230,126 230,165" class="fill-light-surface-elevated dark:fill-dark-surface-elevated stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></path>
+                <rect x="138" y="36" width="84" height="88" rx="4" fill="none" stroke="#0891B2" stroke-width="1.75"></rect>
+                <text x="142" y="29" fill="#0891B2" font-family="Source Code Pro, monospace" font-size="11">YuNet Face #1 · 0.98</text>
+              </svg>
+            </div>
+
+            <!-- Frame-by-frame Suspicious Timeline -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <span>Sampled Frame Timeline</span>
+                <span>Green: Low · Amber: Spread</span>
+              </div>
+              <div class="grid grid-cols-9 gap-1 h-8">
+                <div class="rounded-sm bg-risk-low/80"></div>
+                <div class="rounded-sm bg-risk-low/80"></div>
+                <div class="rounded-sm bg-risk-low/80"></div>
+                <div class="rounded-sm bg-risk-low/90 ring-2 ring-light-secondary dark:ring-dark-secondary"></div>
+                <div class="rounded-sm bg-risk-low/80"></div>
+                <div class="rounded-sm bg-risk-low/80"></div>
+                <div class="rounded-sm bg-risk-low/80"></div>
+                <div class="rounded-sm bg-risk-low/80"></div>
+                <div class="rounded-sm bg-risk-low/80"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Face Crop Preview & Evidence Summary -->
+          <article class="xl:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Facial Evidence Summary</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-mono text-mono-md tabular-nums">18 · Low Risk</span>
+              </header>
+
+              <div class="flex items-center gap-gutter-md p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                <div class="w-16 h-16 rounded bg-light-background dark:bg-dark-background border border-light-secondary dark:border-dark-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[28px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">face</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">Detected Face Crop #1</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Blur &amp; size gate passed · 1 face tracked</span>
+                </div>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                  <dt class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">MesoNet score</dt>
+                  <dd class="font-mono text-mono-md text-light-risk-low-text dark:text-dark-risk-low-text tabular-nums mt-0.5">0.18 (Experimental)</dd>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                  <dt class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">EfficientNet-B0</dt>
+                  <dd class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-0.5">Planned · Unavailable</dd>
+                </div>
+              </dl>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Explainable observations</h3>
+                <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  <li>• Consistent facial boundary alignment across 18 sampled frames.</li>
+                  <li>• Note: 2018 MesoNet weights are less reliable on heavily compressed video.</li>
+                </ul>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline dark:border-dark-outline flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">yunet.onnx · meso4-df.onnx</span>
+              <button type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-label text-label-md">Export summary</button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('collapse-btn')?.addEventListener('click', () => {
+      sidebar.classList.toggle('w-60'); sidebar.classList.toggle('w-16');
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden'));
+    });
+  </script>
+
+
+</body></html>

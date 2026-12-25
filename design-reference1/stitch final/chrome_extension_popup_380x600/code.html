@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380, initial-scale=1.0">
+  <title>DeepGuardAI Sentinel Pro — Chrome Extension (380x600)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'risk-low': '#22C55E',
+        'on-risk-low': '#052E16',
+        'risk-suspicious': '#F59E0B',
+        'on-risk-suspicious': '#451A03',
+        'risk-high': '#F97316',
+        'on-risk-high': '#431407',
+        'risk-critical': '#EF4444',
+        'on-risk-critical': '#1C1C1C',
+        'primary-action': '#2563EB',
+        'on-primary-action': '#FFFFFF',
+        'light-background': '#F6F8FC',
+        'light-on-background': '#0F172A',
+        'light-sidebar': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-elevated': '#F8FAFC',
+        'light-on-surface-muted': '#475569',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0E7490',
+        'light-on-secondary': '#ECECEC',
+        'light-secondary-container': '#ECFEFF',
+        'light-on-secondary-container': '#164E63',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+        'light-risk-low-bg': '#DCFCE7',
+        'light-risk-low-text': '#166534',
+        'light-risk-suspicious-bg': '#FEF3C7',
+        'light-risk-suspicious-text': '#92400E',
+        'light-risk-high-bg': '#FFEDD5',
+        'light-risk-high-text': '#9A3412',
+        'light-risk-critical-bg': '#FEE2E2',
+        'light-risk-critical-text': '#991B1B',
+        'dark-background': '#080C14',
+        'dark-on-background': '#F8FAFC',
+        'dark-sidebar': '#0D1420',
+        'dark-surface': '#111B2B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-elevated': '#172337',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#05070E',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#22D3EE',
+        'dark-on-secondary': '#082F49',
+        'dark-secondary-container': '#083344',
+        'dark-on-secondary-container': '#CFFAFE',
+        'dark-outline': '#1E293B',
+        'dark-outline-variant': '#334155',
+        'dark-risk-low-bg': '#052E16',
+        'dark-risk-low-text': '#4ADE80',
+        'dark-risk-suspicious-bg': '#451A03',
+        'dark-risk-suspicious-text': '#FBBF24',
+        'dark-risk-high-bg': '#431407',
+        'dark-risk-high-text': '#FB923C',
+        'dark-risk-critical-bg': '#450A0A',
+        'dark-risk-critical-text': '#F87171',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'gauge-sweep': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'gauge-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'gauge-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { width: 380px; min-height: 600px; }
+  </style>
+</head>
+<body class="w-[380px] h-[600px] bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased flex flex-col justify-between border border-light-outline dark:border-dark-outline overflow-hidden">
+  <!-- Header -->
+  <header class="px-gutter-md py-gutter-sm bg-light-sidebar dark:bg-dark-sidebar border-b border-light-outline dark:border-dark-outline flex items-center justify-between">
+    <div class="flex items-center gap-gutter-sm">
+      <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+        <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M10 16H12.5L14 11.5L16 20.5L18 13.5L19.5 16H22" class="stroke-light-secondary dark:stroke-dark-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">DeepGuardAI</span>
+      <span class="px-1.5 py-0.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Pro</span>
+    </div>
+    <div class="flex items-center gap-gutter-xs">
+      <span id="conn-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-label text-label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-risk-low"></span>
+        Connected
+      </span>
+      <button id="ext-theme" type="button" aria-label="Toggle theme" class="p-1 rounded hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">contrast</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- State Selector Bar (for inspecting all 7 extension states) -->
+  <div class="px-gutter-md py-1.5 bg-light-surface-elevated dark:bg-dark-surface-elevated border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-2">
+    <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">State</span>
+    <select id="ext-state" aria-label="Select extension state" class="flex-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm px-2 py-1 text-light-on-surface dark:text-dark-on-surface">
+      <option value="active">Active Monitoring</option>
+      <option value="suspicious">Suspicious Detection</option>
+      <option value="idle">Idle (Ready)</option>
+      <option value="consent">Consent Required</option>
+      <option value="signedout">Signed Out</option>
+      <option value="disconnected">Disconnected</option>
+      <option value="denied">Permission Denied</option>
+    </select>
+  </div>
+
+  <!-- Main Body -->
+  <main class="flex-1 p-gutter-md flex flex-col gap-gutter-sm overflow-y-auto">
+    <!-- Auth & Consent Status Strip -->
+    <div id="status-strip" class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+      <span>User: a.sharma</span>
+      <span class="text-light-risk-low-text dark:text-dark-risk-low-text">Consent: Granted</span>
+    </div>
+
+    <!-- Active / Suspicious Live Card -->
+    <section id="panel-live" class="flex flex-col gap-gutter-sm">
+      <div class="p-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-sm flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Authorized Source</span>
+          <span class="px-2 py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-label text-label-sm">Live</span>
+        </div>
+        <select aria-label="Capture source" class="w-full rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-label text-label-md px-2 py-1 text-light-on-surface dark:text-dark-on-surface">
+          <option>This Tab · meet.google.com</option>
+          <option>Microphone · Built-in Array</option>
+        </select>
+      </div>
+
+      <!-- Risk Score & Prediction -->
+      <div id="risk-card" class="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-sm flex items-center justify-between">
+        <div>
+          <span id="pred-label" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface block">Human Voice</span>
+          <span id="pred-sub" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AASIST · Confidence 0.81</span>
+        </div>
+        <div class="text-right">
+          <span id="risk-num" class="font-mono text-headline-lg tabular-nums text-light-risk-low-text dark:text-dark-risk-low-text block">18</span>
+          <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">RISK / 100</span>
+        </div>
+      </div>
+
+      <!-- Animated Waveform -->
+      <div class="p-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-sm">
+        <svg viewBox="0 0 320 44" class="w-full h-11" aria-label="Extension audio waveform">
+          <path d="M0,22 L16,18 L28,28 L40,10 L52,34 L64,14 L76,30 L88,18 L100,26 L112,12 L124,32 L136,16 L148,28 L160,10 L172,34 L184,16 L196,28 L208,14 L220,30 L232,18 L244,26 L256,14 L268,30 L280,18 L292,26 L304,20 L320,22" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+
+      <!-- Warning Alert (shown in Suspicious state) -->
+      <div id="warn-box" hidden class="p-gutter-sm rounded-md bg-light-risk-high-bg dark:bg-dark-risk-high-bg border border-risk-high/40 text-light-risk-high-text dark:text-dark-risk-high-text flex items-start gap-2">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+        <p class="font-body text-body-sm">Synthetic voice patterns detected (72/100). Verify caller via an independent channel.</p>
+      </div>
+
+      <button type="button" class="w-full py-gutter-sm rounded bg-light-risk-critical-bg dark:bg-dark-risk-critical-bg text-light-risk-critical-text dark:text-dark-risk-critical-text border border-risk-critical/40 font-label text-label-lg">
+        Stop monitoring
+      </button>
+    </section>
+
+    <!-- Alternate State Card (Idle, Consent, Signed Out, Disconnected, Denied) -->
+    <section id="panel-alt" hidden class="flex-1 flex flex-col justify-center gap-gutter-md p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-center">
+      <span id="alt-icon" class="material-symbols-outlined text-[32px] text-light-primary dark:text-dark-primary mx-auto" aria-hidden="true">shield</span>
+      <div>
+        <h2 id="alt-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Ready to monitor</h2>
+        <p id="alt-desc" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-1">Select an authorized source to begin local analysis.</p>
+      </div>
+      <button id="alt-cta" type="button" class="w-full py-gutter-sm rounded bg-primary-action text-on-primary-action font-label text-label-lg">Start monitoring</button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="px-gutter-md py-gutter-sm bg-light-sidebar dark:bg-dark-sidebar border-t border-light-outline dark:border-dark-outline flex items-center justify-between font-label text-label-sm">
+    <a href="../screens/live-monitoring/LiveMonitoring.html" class="text-light-primary dark:text-dark-primary hover:underline">Open Full Dashboard</a>
+    <div class="flex items-center gap-gutter-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+      <button type="button" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Privacy</button>
+      <span>·</span>
+      <button type="button" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Logout</button>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ext-theme')?.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    const live = document.getElementById('panel-live');
+    const alt = document.getElementById('panel-alt');
+    const warn = document.getElementById('warn-box');
+    const predLabel = document.getElementById('pred-label');
+    const riskNum = document.getElementById('risk-num');
+    const altTitle = document.getElementById('alt-title');
+    const altDesc = document.getElementById('alt-desc');
+    const altCta = document.getElementById('alt-cta');
+    const altIcon = document.getElementById('alt-icon');
+
+    const altStates = {
+      idle: { icon: 'sensors', title: 'Ready to monitor', desc: 'Capture is stopped. Click Start to analyze this tab or microphone.', cta: 'Start monitoring' },
+      consent: { icon: 'verified_user', title: 'Consent required', desc: 'Audio and video are processed locally and not saved. Confirm all participants consent.', cta: 'Allow media analysis' },
+      signedout: { icon: 'login', title: 'Sign in required', desc: 'Authenticate with your local DeepGuardAI account to stream audio.', cta: 'Sign in' },
+      disconnected: { icon: 'cloud_off', title: 'Backend disconnected', desc: 'Start the local FastAPI server (start.sh / start.bat) and retry.', cta: 'Retry connection' },
+      denied: { icon: 'mic_off', title: 'Permission denied', desc: 'Chrome blocked tab or microphone access. Allow permission in site settings.', cta: 'Open permission guide' }
+    };
+
+    document.getElementById('ext-state')?.addEventListener('change', (e) => {
+      const v = e.target.value;
+      if (v === 'active' || v === 'suspicious') {
+        live.removeAttribute('hidden'); alt.setAttribute('hidden', '');
+        if (v === 'suspicious') {
+          warn.removeAttribute('hidden');
+          predLabel.textContent = 'Synthetic Voice';
+          riskNum.textContent = '72';
+          riskNum.className = 'font-mono text-headline-lg tabular-nums text-light-risk-high-text dark:text-dark-risk-high-text block';
+        } else {
+          warn.setAttribute('hidden', '');
+          predLabel.textContent = 'Human Voice';
+          riskNum.textContent = '18';
+          riskNum.className = 'font-mono text-headline-lg tabular-nums text-light-risk-low-text dark:text-dark-risk-low-text block';
+        }
+      } else {
+        live.setAttribute('hidden', ''); alt.removeAttribute('hidden');
+        const s = altStates[v];
+        altIcon.textContent = s.icon; altTitle.textContent = s.title; altDesc.textContent = s.desc; altCta.textContent = s.cta;
+      }
+    });
+  </script>
+
+
+</body></html>

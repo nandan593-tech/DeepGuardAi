@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview Dashboard — DeepGuardAI Sentinel Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'risk-low': '#22C55E',
+        'on-risk-low': '#052E16',
+        'risk-suspicious': '#F59E0B',
+        'on-risk-suspicious': '#451A03',
+        'risk-high': '#F97316',
+        'on-risk-high': '#431407',
+        'risk-critical': '#EF4444',
+        'on-risk-critical': '#1C1C1C',
+        'primary-action': '#2563EB',
+        'on-primary-action': '#FFFFFF',
+        'light-background': '#F6F8FC',
+        'light-on-background': '#0F172A',
+        'light-sidebar': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-elevated': '#F8FAFC',
+        'light-on-surface-muted': '#475569',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0E7490',
+        'light-on-secondary': '#ECECEC',
+        'light-secondary-container': '#ECFEFF',
+        'light-on-secondary-container': '#164E63',
+        'light-outline': '#E2E8F0',
+        'light-outline-variant': '#CBD5E1',
+        'light-risk-low-bg': '#DCFCE7',
+        'light-risk-low-text': '#166534',
+        'light-risk-suspicious-bg': '#FEF3C7',
+        'light-risk-suspicious-text': '#92400E',
+        'light-risk-high-bg': '#FFEDD5',
+        'light-risk-high-text': '#9A3412',
+        'light-risk-critical-bg': '#FEE2E2',
+        'light-risk-critical-text': '#991B1B',
+        'dark-background': '#080C14',
+        'dark-on-background': '#F8FAFC',
+        'dark-sidebar': '#0D1420',
+        'dark-surface': '#111B2B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-elevated': '#172337',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#05070E',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#22D3EE',
+        'dark-on-secondary': '#082F49',
+        'dark-secondary-container': '#083344',
+        'dark-on-secondary-container': '#CFFAFE',
+        'dark-outline': '#1E293B',
+        'dark-outline-variant': '#334155',
+        'dark-risk-low-bg': '#052E16',
+        'dark-risk-low-text': '#4ADE80',
+        'dark-risk-suspicious-bg': '#451A03',
+        'dark-risk-suspicious-text': '#FBBF24',
+        'dark-risk-high-bg': '#431407',
+        'dark-risk-high-text': '#FB923C',
+        'dark-risk-critical-bg': '#450A0A',
+        'dark-risk-critical-text': '#F87171',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'gauge-sweep': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'gauge-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'gauge-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" aria-label="Primary navigation" class="hidden lg:flex flex-col w-60 shrink-0 min-h-[1024px] bg-light-sidebar dark:bg-dark-sidebar border-r border-light-outline dark:border-dark-outline transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-md flex items-center justify-between border-b border-light-outline dark:border-dark-outline">
+        <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm">
+          <!-- Custom Minimalist Shield + Waveform + AI Logo -->
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M10 16H12.5L14 11.5L16 20.5L18 13.5L19.5 16H22" class="stroke-light-secondary dark:stroke-dark-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="16" cy="7.5" r="1.25" class="fill-light-secondary dark:fill-dark-secondary"></circle>
+          </svg>
+          <div class="sidebar-label">
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="headline-sm">DeepGuardAI</span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary block" data-design-text-token="label-sm">Sentinel Pro</span>
+          </div>
+        </a>
+        <button id="collapse-btn" type="button" aria-label="Collapse sidebar" class="p-1.5 rounded hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 p-gutter-sm flex flex-col gap-1 overflow-y-auto">
+        <a href="../overview-dashboard/OverviewDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span>
+          <span class="sidebar-label" data-design-text-token="label-lg">Overview</span>
+        </a>
+        <a href="../live-monitoring/LiveMonitoring.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span><span class="sidebar-label" data-design-text-token="label-md">Live Monitoring</span></span>
+          <span class="w-2 h-2 rounded-full bg-risk-low sidebar-label" title="Session active"></span>
+        </a>
+        <a href="../audio-analysis/AudioAnalysis.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Audio Analysis</span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span><span class="sidebar-label" data-design-text-token="label-md">Video Analysis</span></span>
+          <span class="sidebar-label px-1.5 py-0.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm">Beta</span>
+        </a>
+
+        <div class="my-gutter-xs border-t border-light-outline dark:border-dark-outline"></div>
+
+        <a href="#speaker-planned" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span><span class="sidebar-label" data-design-text-token="label-md">Speaker Verification</span></span>
+          <span class="sidebar-label px-1.5 py-0.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm">Planned</span>
+        </a>
+        <a href="#lipsync-planned" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">face_retouching_natural</span><span class="sidebar-label" data-design-text-token="label-md">Lip-Sync Analysis</span></span>
+          <span class="sidebar-label px-1.5 py-0.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm">Planned</span>
+        </a>
+        <a href="#multimodal" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Multimodal Analysis</span>
+        </a>
+        <a href="#threats" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">gpp_maybe</span><span class="sidebar-label" data-design-text-token="label-md">Threat Center</span></span>
+          <span class="sidebar-label px-1.5 rounded-full bg-light-risk-high-bg dark:bg-dark-risk-high-bg text-light-risk-high-text dark:text-dark-risk-high-text font-mono text-mono-sm">2</span>
+        </a>
+        <a href="#history" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Analysis History</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Reports</span>
+        </a>
+        <a href="#models" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">memory</span>
+          <span class="sidebar-label" data-design-text-token="label-md">AI Model Status</span>
+        </a>
+        <a href="#extension" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Chrome Extension</span>
+        </a>
+        <a href="#privacy" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Privacy &amp; Consent</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-elevated dark:hover:bg-dark-surface-elevated font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-sm border-t border-light-outline dark:border-dark-outline">
+        <div class="px-gutter-sm py-2 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">lock</span>
+          <span class="sidebar-label font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Local processing · Zero raw retention</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Security Overview</h1>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-risk-low" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm">FastAPI · Connected</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../live-monitoring/LiveMonitoring.html" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-primary-action text-on-primary-action font-label text-label-md shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+            <span>Start Monitoring</span>
+          </a>
+          <span class="hidden md:inline-flex items-center px-gutter-sm py-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">
+            Preview Telemetry
+          </span>
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-risk-critical text-on-risk-critical font-mono text-mono-sm flex items-center justify-center">2</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline dark:border-dark-outline">
+            <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-md">AS</div>
+            <div class="hidden sm:block">
+              <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">A. Sharma</p>
+              <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Local Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Top Status KPIs -->
+        <section aria-label="System telemetry summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Protection status</span>
+              <span class="material-symbols-outlined text-[18px] text-risk-low" aria-hidden="true">shield</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Active</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-label text-label-sm">Consent Verified</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Local WebSocket stream ready</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Active sessions</span>
+              <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">sensors</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">1</span>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Chrome Tab #3</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Authorized tab audio capture</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Suspicious events (24h)</span>
+              <span class="material-symbols-outlined text-[18px] text-risk-suspicious" aria-hidden="true">warning</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">2</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-high-bg dark:bg-dark-risk-high-bg text-light-risk-high-text dark:text-dark-risk-high-text font-label text-label-sm">1 High · 1 Suspicious</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Flagged across 14 analyzed clips</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Inference latency</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">speed</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">138 ms</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">ONNX CPU</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">4/6 models loaded · 2 planned</p>
+          </article>
+        </section>
+
+        <!-- Primary Row: Central Risk Gauge + Risk Trend Chart -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Central Risk Gauge (0-100) -->
+          <article class="xl:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Current Risk Level</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Smoothed multimodal fusion score</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-risk-suspicious-bg dark:bg-dark-risk-suspicious-bg text-light-risk-suspicious-text dark:text-dark-risk-suspicious-text font-label text-label-sm" data-design-text-token="label-sm">Suspicious (31–60)</span>
+            </header>
+
+            <div class="flex flex-col sm:flex-row items-center gap-gutter-lg py-gutter-sm">
+              <!-- Circular SVG Gauge -->
+              <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" aria-label="Risk score 46 out of 100">
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" stroke-width="12" class="text-light-outline dark:text-dark-outline"></circle>
+                  <circle cx="80" cy="80" r="64" fill="none" stroke="#F59E0B" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="217.1"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-display-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">46</span>
+                  <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">RISK / 100</span>
+                </div>
+              </div>
+
+              <!-- Configurable Thresholds vs Model Confidence -->
+              <div class="flex-1 w-full flex flex-col gap-gutter-sm">
+                <div class="p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-md">Model confidence</span>
+                    <span class="font-mono text-mono-md tabular-nums text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-md">0.78 (Good SNR)</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-1" data-design-text-token="body-sm">Distinct from risk score: reflects signal quality &amp; speech share.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-gutter-xs font-mono text-mono-sm">
+                  <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-risk-low"></span><span class="text-light-on-surface-muted dark:text-dark-on-surface-muted">0–30 Low</span></div>
+                  <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-risk-suspicious"></span><span class="text-light-on-surface dark:text-dark-on-surface font-semibold">31–60 Suspicious</span></div>
+                  <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-risk-high"></span><span class="text-light-on-surface-muted dark:text-dark-on-surface-muted">61–80 High</span></div>
+                  <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-risk-critical"></span><span class="text-light-on-surface-muted dark:text-dark-on-surface-muted">81–100 Critical</span></div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Thresholds configurable in Settings</span>
+              <a href="../live-monitoring/LiveMonitoring.html" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90">
+                <span data-design-text-token="label-md">Open Live Monitor</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Risk Trend Chart -->
+          <article class="xl:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Risk Score Trend (Last 30 Minutes)</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">2-second sliding window telemetry across active &amp; recent sessions</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <span>Peak: <strong class="text-light-risk-high-text dark:text-dark-risk-high-text">74</strong></span>
+                <span>·</span>
+                <span>Avg: <strong class="text-light-on-surface dark:text-dark-on-surface">34</strong></span>
+              </div>
+            </header>
+
+            <!-- Crisp SVG Area/Line Telemetry Chart -->
+            <div class="w-full h-48 relative">
+              <svg viewBox="0 0 640 160" class="w-full h-full" preserveAspectRatio="none" aria-label="Risk score trend line chart">
+                <!-- Threshold guides -->
+                <line x1="0" y1="32" x2="640" y2="32" stroke="#EF4444" stroke-opacity="0.3" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="64" x2="640" y2="64" stroke="#F97316" stroke-opacity="0.3" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="112" x2="640" y2="112" stroke="#F59E0B" stroke-opacity="0.3" stroke-dasharray="4 4"></line>
+                <defs>
+                  <linearGradient id="riskFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M0,136 L45,130 L90,124 L135,128 L180,118 L225,98 L270,104 L315,72 L360,44 L405,58 L450,82 L495,94 L540,86 L585,90 L640,86 L640,160 L0,160 Z" fill="url(#riskFill)"></path>
+                <path d="M0,136 L45,130 L90,124 L135,128 L180,118 L225,98 L270,104 L315,72 L360,44 L405,58 L450,82 L495,94 L540,86 L585,90 L640,86" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"></path>
+                <circle cx="360" cy="44" r="4" fill="#F97316"></circle>
+                <circle cx="640" cy="86" r="4" fill="#F59E0B"></circle>
+              </svg>
+              <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-1">
+                <span>14:00</span>
+                <span>14:10</span>
+                <span>14:18 (Peak 74)</span>
+                <span>14:25</span>
+                <span>Now</span>
+              </div>
+            </div>
+
+            <!-- Audio & Video Summaries -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline dark:border-dark-outline">
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-md">Audio Detection (AASIST)</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Silero-VAD active · 84% speech</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-risk-suspicious-text dark:text-dark-risk-suspicious-text tabular-nums">48%</span>
+              </div>
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="label-md">Video Analysis (YuNet + MesoNet)</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Experimental 2018 weights</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-risk-low-text dark:text-dark-risk-low-text tabular-nums">19%</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Row: Recent Analysis Results + AI Model Availability -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+          <!-- Recent Analysis Results Table -->
+          <article class="xl:col-span-8 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md overflow-hidden flex flex-col">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline dark:border-dark-outline flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Recent Analysis &amp; Activity Timeline</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Scores and metadata only — raw audio/video is never stored</p>
+              </div>
+              <a href="../audio-analysis/AudioAnalysis.html" class="font-label text-label-md text-light-primary dark:text-dark-secondary hover:underline">Analyze file</a>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Time</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Source / File</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Modality</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Risk</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Latency</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline dark:divide-dark-outline">
+                  <tr class="hover:bg-light-surface-elevated/60 dark:hover:bg-dark-surface-elevated/60">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">14:24:12</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Chrome Tab · Vendor Call</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Audio + Video</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-suspicious-bg dark:bg-dark-risk-suspicious-bg text-light-risk-suspicious-text dark:text-dark-risk-suspicious-text font-mono text-mono-sm tabular-nums">46 · Suspicious</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">138 ms</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-elevated/60 dark:hover:bg-dark-surface-elevated/60">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">14:18:05</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">synthetic_tts.wav</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Audio Upload</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-high-bg dark:bg-dark-risk-high-bg text-light-risk-high-text dark:text-dark-risk-high-text font-mono text-mono-sm tabular-nums">74 · High</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">112 ms</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-elevated/60 dark:hover:bg-dark-surface-elevated/60">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">13:52:41</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">genuine_speech.wav</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Audio Upload</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-mono text-mono-sm tabular-nums">14 · Low</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">96 ms</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-elevated/60 dark:hover:bg-dark-surface-elevated/60">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">13:10:19</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">genuine_faces.mp4</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Video Upload</td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-mono text-mono-sm tabular-nums">18 · Low</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">210 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- AI Model Availability -->
+          <article class="xl:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">AI Model Availability</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">ONNX Runtime</span>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">AASIST + deepguard-head</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Voice clone detection</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-label text-label-sm">Loaded</span>
+              </li>
+              <li class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">Silero-VAD</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Speech activity gate</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-low-bg dark:bg-dark-risk-low-bg text-light-risk-low-text dark:text-dark-risk-low-text font-label text-label-sm">Loaded</span>
+              </li>
+              <li class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">YuNet + MesoNet</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Face detect · Experimental DF</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-risk-suspicious-bg dark:bg-dark-risk-suspicious-bg text-light-risk-suspicious-text dark:text-dark-risk-suspicious-text font-label text-label-sm">Experimental</span>
+              </li>
+              <li class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-elevated dark:bg-dark-surface-elevated">
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface block">ECAPA-TDNN &amp; Lip-Sync</span>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Speaker &amp; AV sync modules</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm">Planned</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      html.classList.toggle('dark');
+    });
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('collapse-btn')?.addEventListener('click', () => {
+      sidebar.classList.toggle('w-60');
+      sidebar.classList.toggle('w-16');
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden'));
+    });
+  </script>
+
+
+</body></html>
