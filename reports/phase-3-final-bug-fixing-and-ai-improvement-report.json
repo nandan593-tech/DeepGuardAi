@@ -1,0 +1,14 @@
+{
+  "status": "PARTIAL",
+  "confirmed_bugs": 8,
+  "fixed_bugs": 4,
+  "remaining_bugs": 4,
+  "backend_tests_passed": 34,
+  "video_root_cause": "Checkpoint/domain limitation supported by raw logits; label mapping and basic preprocessing were verified",
+  "audio_false_negative_root_cause": "Small-sample checkpoint/domain limitation and inconclusive/mixed windows; no forced threshold change",
+  "metric_fix": "Independent binary metric helper with tests",
+  "stt_status": "LOCAL_MODEL_READY_SMOKE_PARTIAL",
+  "attribution_status": "MODEL_DERIVED_SMOKE_PASSED",
+  "int8_status": "BLOCKED",
+  "int8_error": "Expected mul_2 to be an initializer"
+}

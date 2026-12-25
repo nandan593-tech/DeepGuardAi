@@ -1,0 +1,9 @@
+{
+  "status": "PARTIAL",
+  "backend_tests_passed": 46,
+  "frontend_build": "PASSED",
+  "retained_recording_download": "PASSED",
+  "sha256_integrity": "PASSED",
+  "session_delete": "PASSED",
+  "browser_playback": "MANUAL_VERIFICATION_REQUIRED"
+}

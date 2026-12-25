@@ -1,0 +1,88 @@
+{
+  "report_date": "2026-12-23",
+  "overall_status": "PARTIAL_NOT_ACCEPTANCE_COMPLETE",
+  "acceptance_decision": "Do not mark Phase 1, 2, or 3 complete; do not proceed to Phase 4 acceptance.",
+  "changes": [
+    "Missing audio/video model evidence now produces an inconclusive result with a null score.",
+    "Multimodal fusion ignores missing or invalid values and preserves measured zero.",
+    "OpenCV is constrained to 4.x and actual face-crop video inference is available.",
+    "Audio class selection rejects unknown labels; final sliding window covers the clip tail.",
+    "Responsive analysis cards show actual per-window/per-frame score charts and expandable limitations.",
+    "Evaluation EER uses ROC crossing interpolation and measured modality results synchronize to CSV."
+  ],
+  "verification": {
+    "backend_pytest": {
+      "result": "49 passed",
+      "command": "PYTHONPATH=backend .venv/bin/python -m pytest backend/tests -q"
+    },
+    "allowlisted_system_tests": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Readiness and smoke checks; not full inference, browser, or extension validation."
+    },
+    "frontend_build": "PASSED",
+    "backend_health": "ok",
+    "audio_model_readiness": "READY",
+    "video_model_readiness": "READY",
+    "browser_result_layout_widths_px": [320, 375, 768, 1024, 1280, 1440],
+    "browser_result_layout": "No document-width overflow and zero overflowing result-card descendants after resize settled.",
+    "screenshot": "reports/result-ui-after.png",
+    "before_screenshot": "Not supplied in the attached text; none claimed."
+  },
+  "evaluation": {
+    "datasets_are_independent_held_out": false,
+    "audio": {
+      "dataset": "garystafford/deepfake-audio-detection",
+      "license": "CC-BY-4.0",
+      "sample_count": 20,
+      "genuine_count": 10,
+      "synthetic_count": 10,
+      "threshold": 0.65,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.8,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.4,
+      "equal_error_rate": 0.1,
+      "roc_auc": 0.97,
+      "confusion_matrix": [[10, 0], [4, 6]],
+      "median_latency_ms": 208.40395849882043,
+      "p95_latency_ms": 673.2415503032834,
+      "interpretation": "Small smoke subset; not representative or held-out."
+    },
+    "video": {
+      "dataset": "angads24/deepfake-video",
+      "license": "CC-BY-SA-4.0",
+      "sample_count": 20,
+      "genuine_count": 10,
+      "synthetic_count": 10,
+      "threshold": 0.65,
+      "accuracy": 0.45,
+      "balanced_accuracy": 0.45,
+      "precision": 0.47058823529411764,
+      "recall": 0.8,
+      "f1": 0.5925925925925926,
+      "false_positive_rate": 0.9,
+      "false_negative_rate": 0.2,
+      "equal_error_rate": 0.4,
+      "roc_auc": 0.44999999999999996,
+      "confusion_matrix": [[1, 9], [2, 8]],
+      "median_latency_ms": 4233.0151879978075,
+      "p95_latency_ms": 6220.153033651517,
+      "interpretation": "Not acceptable for reliable detection; increased recall came with a 90% false-positive rate."
+    }
+  },
+  "remaining_blockers": [
+    "Independent held-out, deduplicated, license-reviewed evaluation split",
+    "Video detector replacement or retraining and validation due poor smoke performance",
+    "Authorized Chrome tab switching, popup lifecycle, permission withdrawal and notification tests",
+    "Retained media playback, seeking, and video/transcript/risk synchronization browser tests",
+    "Hindi and Telugu reference transcripts with language-wise WER/CER",
+    "Validated temporal lip-sync and face-attribution evaluation",
+    "INT8 quantization and ONNX parity/performance, currently blocked by Expected mul_2 to be an initializer",
+    "Actual authorized platform compression tests and complete historical PDF/database output parity"
+  ]
+}

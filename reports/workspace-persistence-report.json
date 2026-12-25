@@ -1,0 +1,16 @@
+{
+  "status": "IMPLEMENTED",
+  "verification": "PARTIAL",
+  "application_provider": "WorkspaceProvider",
+  "independent_workspaces": ["audio", "video", "transcription"],
+  "task_center": "WORKING",
+  "backend_job_persistence": "WORKING",
+  "refresh_media_restoration": "NOT_VERIFIED",
+  "browser_navigation_test": "MANUAL_VERIFICATION_REQUIRED",
+  "backend_tests_passed": 44,
+  "frontend_build": "PASSED",
+  "multipart_recording_download": "PASSED",
+  "sha256_integrity": "PASSED",
+  "session_delete": "PASSED",
+  "retention_disabled_media": "PASSED"
+}
