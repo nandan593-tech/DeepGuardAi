@@ -1,0 +1,434 @@
+{
+  "status": "EVALUATED",
+  "evaluation_date": "2026-12-23T08:28:35.211936+00:00",
+  "sample_count": 48,
+  "conditions": [
+    "clean",
+    "mp3",
+    "ogg",
+    "low_bitrate",
+    "resampled",
+    "noise"
+  ],
+  "aac_test": "NOT_AVAILABLE",
+  "aac_reason": "FFmpeg/AAC encoder is not installed.",
+  "platform_testing": "NOT_TESTED",
+  "results": [
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "clean",
+      "score": 0.26190558820962906,
+      "assessment": "GENUINE",
+      "latency_ms": 2245.372542005498
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "mp3",
+      "score": 0.2936025522649288,
+      "assessment": "GENUINE",
+      "latency_ms": 269.29720799671486
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "ogg",
+      "score": 0.4005594626069069,
+      "assessment": "INCONCLUSIVE",
+      "latency_ms": 274.93766699626576
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "low_bitrate",
+      "score": 0.9749143719673157,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 191.10162500146544
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "resampled",
+      "score": 0.5450796782970428,
+      "assessment": "INCONCLUSIVE",
+      "latency_ms": 179.21712499810383
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "noise",
+      "score": 0.07842477411031723,
+      "assessment": "GENUINE",
+      "latency_ms": 181.27008399460465
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "clean",
+      "score": 0.1945936344563961,
+      "assessment": "GENUINE",
+      "latency_ms": 181.20141699910164
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "mp3",
+      "score": 0.20525052770972252,
+      "assessment": "GENUINE",
+      "latency_ms": 184.6259999947506
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "ogg",
+      "score": 0.2336730808019638,
+      "assessment": "GENUINE",
+      "latency_ms": 182.39145799452672
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "low_bitrate",
+      "score": 0.9718277752399445,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 175.9163329988951
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "resampled",
+      "score": 0.5842033252120018,
+      "assessment": "INCONCLUSIVE",
+      "latency_ms": 178.0482089961879
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "noise",
+      "score": 0.2739798780530691,
+      "assessment": "GENUINE",
+      "latency_ms": 181.10591599543113
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "clean",
+      "score": 0.11453844606876373,
+      "assessment": "GENUINE",
+      "latency_ms": 181.4082499986398
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "mp3",
+      "score": 0.10407727584242821,
+      "assessment": "GENUINE",
+      "latency_ms": 182.81704199762316
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "ogg",
+      "score": 0.12924176454544067,
+      "assessment": "GENUINE",
+      "latency_ms": 187.6447919930797
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "low_bitrate",
+      "score": 0.9716264605522156,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 178.3900829977938
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "resampled",
+      "score": 0.10842758789658546,
+      "assessment": "GENUINE",
+      "latency_ms": 182.16645800566766
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "noise",
+      "score": 0.04335331544280052,
+      "assessment": "GENUINE",
+      "latency_ms": 181.90683300053934
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "clean",
+      "score": 0.0680282935500145,
+      "assessment": "GENUINE",
+      "latency_ms": 92.78095799527364
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "mp3",
+      "score": 0.06497214734554291,
+      "assessment": "GENUINE",
+      "latency_ms": 95.28541700274218
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "ogg",
+      "score": 0.06271462887525558,
+      "assessment": "GENUINE",
+      "latency_ms": 95.47512500284938
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "low_bitrate",
+      "score": 0.970560610294342,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 89.76095799880568
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "resampled",
+      "score": 0.05887648090720177,
+      "assessment": "GENUINE",
+      "latency_ms": 90.66100000200095
+    },
+    {
+      "label": "genuine",
+      "ground_truth": 0,
+      "condition": "noise",
+      "score": 0.0334889180958271,
+      "assessment": "GENUINE",
+      "latency_ms": 98.8167079995037
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "clean",
+      "score": 0.4676404297351837,
+      "assessment": "INCONCLUSIVE",
+      "latency_ms": 91.69458300311817
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "mp3",
+      "score": 0.20508019626140594,
+      "assessment": "GENUINE",
+      "latency_ms": 91.49829099624185
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "ogg",
+      "score": 0.3214215934276581,
+      "assessment": "GENUINE",
+      "latency_ms": 90.84887499921024
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "low_bitrate",
+      "score": 0.9674383997917175,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 90.0625830036006
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "resampled",
+      "score": 0.8992578387260437,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 90.49154199601617
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "noise",
+      "score": 0.05479562655091286,
+      "assessment": "GENUINE",
+      "latency_ms": 89.82320799987065
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "clean",
+      "score": 0.15749093890190125,
+      "assessment": "GENUINE",
+      "latency_ms": 88.3331660006661
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "mp3",
+      "score": 0.23221071064472198,
+      "assessment": "GENUINE",
+      "latency_ms": 89.35129199380754
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "ogg",
+      "score": 0.12918305397033691,
+      "assessment": "GENUINE",
+      "latency_ms": 91.38729199912632
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "low_bitrate",
+      "score": 0.9684259295463562,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 89.64245899551315
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "resampled",
+      "score": 0.5027044415473938,
+      "assessment": "INCONCLUSIVE",
+      "latency_ms": 91.51075000409037
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "noise",
+      "score": 0.9695920348167419,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 90.07541599567048
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "clean",
+      "score": 0.835913896560669,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 92.61487500043586
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "mp3",
+      "score": 0.8168846964836121,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 89.73820899700513
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "ogg",
+      "score": 0.8934751749038696,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 91.50433300237637
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "low_bitrate",
+      "score": 0.9763088822364807,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 91.16620799613884
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "resampled",
+      "score": 0.9692074656486511,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 91.66604200436268
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "noise",
+      "score": 0.9492659568786621,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 90.28858300007414
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "clean",
+      "score": 0.15429352223873138,
+      "assessment": "GENUINE",
+      "latency_ms": 95.39729099924443
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "mp3",
+      "score": 0.13217878341674805,
+      "assessment": "GENUINE",
+      "latency_ms": 106.11620800045785
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "ogg",
+      "score": 0.17504292726516724,
+      "assessment": "GENUINE",
+      "latency_ms": 93.17087499948684
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "low_bitrate",
+      "score": 0.8022916913032532,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 90.0691250062664
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "resampled",
+      "score": 0.514103353023529,
+      "assessment": "INCONCLUSIVE",
+      "latency_ms": 93.6423749953974
+    },
+    {
+      "label": "synthetic",
+      "ground_truth": 1,
+      "condition": "noise",
+      "score": 0.9657655954360962,
+      "assessment": "SUSPICIOUS_SYNTHETIC",
+      "latency_ms": 93.96274999744492
+    }
+  ],
+  "summary": {
+    "clean": {
+      "sample_count": 8,
+      "median_score": 0.17604228667914867,
+      "median_latency_ms": 94.08912449725904
+    },
+    "mp3": {
+      "sample_count": 8,
+      "median_score": 0.20516536198556423,
+      "median_latency_ms": 100.70081250160001
+    },
+    "ogg": {
+      "sample_count": 8,
+      "median_score": 0.20435800403356552,
+      "median_latency_ms": 94.32300000116811
+    },
+    "low_bitrate": {
+      "sample_count": 8,
+      "median_score": 0.9710935354232788,
+      "median_latency_ms": 90.61766650120262
+    },
+    "resampled": {
+      "sample_count": 8,
+      "median_score": 0.529591515660286,
+      "median_latency_ms": 92.65420849988004
+    },
+    "noise": {
+      "sample_count": 8,
+      "median_score": 0.17620232608169317,
+      "median_latency_ms": 96.38972899847431
+    }
+  }
+}

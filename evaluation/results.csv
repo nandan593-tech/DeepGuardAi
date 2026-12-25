@@ -1,0 +1,3 @@
+modality,dataset,generator,condition,accuracy,balanced_accuracy,precision,recall,f1,false_positive_rate,false_negative_rate,equal_error_rate,roc_auc,specificity,sample_count,median_latency_ms,p95_latency_ms
+audio,garystafford/deepfake-audio-detection (CC-BY-4.0),unreported,mixed,0.8,0.8,1.0,0.6,0.75,0.0,0.4,0.1,0.97,1.0,20,208.40395849882043,673.2415503032834
+video,angads24/deepfake-video (CC-BY-SA-4.0),unreported,mixed,0.45,0.45,0.47058823529411764,0.8,0.5925925925925926,0.9,0.2,0.4,0.44999999999999996,0.1,20,3488.776374993904,4192.186368745026

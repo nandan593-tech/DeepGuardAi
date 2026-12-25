@@ -1,0 +1,44 @@
+{
+  "status": "EVALUATED",
+  "modality": "audio",
+  "dataset": "garystafford/deepfake-audio-detection (CC-BY-4.0)",
+  "evaluation_date": "2026-12-23T13:21:14.362871+00:00",
+  "threshold": 0.65,
+  "sample_count": 20,
+  "inconclusive_count": 0,
+  "inference_failures": {},
+  "genuine_count": 10,
+  "synthetic_count": 10,
+  "accuracy": 0.8,
+  "balanced_accuracy": 0.8,
+  "precision": 1.0,
+  "recall": 0.6,
+  "f1": 0.75,
+  "equal_error_rate": 0.1,
+  "roc_auc": 0.97,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.4,
+  "specificity": 1.0,
+  "confusion_matrix": {
+    "labels": [
+      "genuine",
+      "synthetic"
+    ],
+    "matrix": [
+      [
+        10,
+        0
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "true_positives": 6,
+    "true_negatives": 10,
+    "false_positives": 0,
+    "false_negatives": 4
+  },
+  "median_latency_ms": 208.40395849882043,
+  "p95_latency_ms": 673.2415503032834
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "model": "Hemgg/Deepfake-audio-detection",
+  "runtime": "ONNX Runtime CPU",
+  "input_shape": [1, "dynamic samples"],
+  "output_shape": [1, 2],
+  "preprocessing": "16 kHz mono resampling",
+  "test_samples": 1,
+  "max_absolute_difference": 0.0000021904706954956055,
+  "mean_absolute_difference": 0.0000020936131477355957,
+  "onnx_latency_ms": 237.8842909965897,
+  "enabled_for_inference": false,
+  "reason": "Parity passed numerically, but production ONNX endpoint is not enabled until end-to-end parity/accuracy validation is complete."
+}

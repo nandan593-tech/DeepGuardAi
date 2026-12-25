@@ -1,0 +1,18 @@
+{
+  "status": "NOT_EVALUATED",
+  "sample_count": 0,
+  "accuracy": null,
+  "balanced_accuracy": null,
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "false_positive_rate": null,
+  "false_negative_rate": null,
+  "equal_error_rate": null,
+  "roc_auc": null,
+  "confusion_matrix": null,
+  "median_latency_ms": null,
+  "p95_latency_ms": null,
+  "dataset_overlap_check": "Not performed",
+  "reason": "No appropriately licensed labeled dataset was downloaded"
+}

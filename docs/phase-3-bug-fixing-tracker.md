@@ -1,0 +1,13 @@
+# Phase 3 Bug-Fixing Tracker
+
+| Bug ID | Feature | Priority | Root cause | Evidence | Fix status |
+|---|---|---|---|---|---|
+| DG-P3-001 | Video synthetic recall | P0 | Existing 20-sample subset; model strongly predicts fake samples as Real; labels and `Fake` index were verified, not a label-map bug | Raw logits/probabilities: synthetic frame scores consistently low Fake probability | Investigating alternative; no replacement activated |
+| DG-P3-002 | Video EER | P0 | Previous result can be degenerate for a highly separated or all-Real prediction distribution | `0.49` ROC-AUC versus `0.0` synthetic recall; independent helper needed | Metric helper and unit tests added |
+| DG-P3-003 | Audio false negatives | P0 | Two synthetic scores are genuine-like, two are inconclusive; aggregation is not a preprocessing-only failure | 20-sample window audit | Uncertainty preserved; no artificial threshold tuning |
+| DG-P3-004 | STT PyAV incompatibility | P0 | faster-whisper passed file decoding incompatible with installed PyAV API | `metadata_errors` TypeError | Fixed by decoding 16 kHz PCM with NumPy/SoundFile |
+| DG-P3-005 | STT signature mismatch | P0 | Installed faster-whisper rejected `sampling_rate` argument | Unexpected keyword argument | Removed unsupported argument |
+| DG-P3-006 | Monitoring navigation | P0 | Route-local MediaStream and AudioContext cleanup | Provider ownership moved to application root | Fixed source architecture |
+| DG-P3-007 | Heatmaps | P1 | Previous service only frame evidence? | Gradient attribution endpoint now returns model-derived PNG | Implemented with limitations |
+| DG-P3-008 | INT8 | P1 | Dynamic graph `mul_2` expected initializer | ONNX Runtime quantization error | Blocked; PyTorch fallback preserved |
+| DG-P3-009 | Lip-sync upload connectivity and evidence | P0 | Confirmed deployment-configuration defect: README/`.env.example` specified port 8000 while frontend API default and startup scripts used 8080; API base and CORS origins were not configurable. This mismatch can cause `Failed to fetch` when started as documented. The user's original failure itself was not reproduced. | Isolated browser upload to `POST /analyze/lipsync` returned HTTP 200. One authorized sample run returned `INCONCLUSIVE`, 53 measured audio-RMS points, 128 measured audiovisual timeline points, 111 face samples (72.5% coverage), and an experimental -100 ms estimate; no validated score/verdict. JSON/PDF blobs were generated; download-event reporting is unavailable in the browser harness. | Unified default port to 8080 and made frontend API base/CORS origins configurable. Replaced unvalidated consistency score with measured, explicitly experimental audio/mouth signals; no validated authenticity verdict or score. |
