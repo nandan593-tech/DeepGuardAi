@@ -1,0 +1,4 @@
+syncnet-python==0.2.3
+imageio-ffmpeg>=0.6
+opencv-contrib-python>=4.11,<5
+torch<2.6

@@ -1,0 +1,27 @@
+# Python
+.venv/
+.venv-syncnet/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local configuration and runtime data
+.env
+.env.*
+!.env.example
+.vscode/
+data/
+datasets/
+models/weights/
+*.sqlite3
+*.db
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
